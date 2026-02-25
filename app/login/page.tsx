@@ -69,14 +69,18 @@ export default function LoginPage() {
             <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">Sign in to your account to continue</p>
           </div>
 
-          <div className="flex mb-6 bg-gray-100 dark:bg-slate-700 rounded-lg p-1">
+          <div className="flex mb-6 bg-gray-100 dark:bg-slate-700 rounded-lg p-1" role="tablist">
             <button
+              role="tab"
+              aria-selected={tab === "login"}
               className={`flex-1 py-2 text-sm font-medium rounded-md transition-colors ${tab === "login" ? "bg-white dark:bg-slate-600 text-indigo-600 dark:text-indigo-400 shadow-sm" : "text-gray-500 dark:text-gray-400"}`}
               onClick={() => setTab("login")}
             >
               Sign In
             </button>
             <button
+              role="tab"
+              aria-selected={tab === "register"}
               className={`flex-1 py-2 text-sm font-medium rounded-md transition-colors ${tab === "register" ? "bg-white dark:bg-slate-600 text-indigo-600 dark:text-indigo-400 shadow-sm" : "text-gray-500 dark:text-gray-400"}`}
               onClick={() => setTab("register")}
             >
@@ -90,14 +94,14 @@ export default function LoginPage() {
             </div>
           )}
 
-          <form onSubmit={handleSubmit} className="space-y-4">
+          <form onSubmit={handleSubmit} className="space-y-4" role="form" aria-label="Authentication form">
             {tab === "register" && (
               <div>
                 <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Full Name</label>
                 <input
                   type="text"
                   className="w-full px-3 py-2.5 border border-gray-300 dark:border-slate-600 rounded-lg bg-white dark:bg-slate-700 text-gray-800 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
-                  placeholder="Enter your name"
+                  placeholder="Enter your full name"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   required
@@ -133,6 +137,7 @@ export default function LoginPage() {
                   type="button"
                   className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 dark:hover:text-gray-300"
                   onClick={() => setShowPassword(!showPassword)}
+                  aria-label="Toggle password visibility"
                 >
                   {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
                 </button>

@@ -62,7 +62,8 @@ export async function POST(req: NextRequest) {
     const body = await req.json();
     const parsed = taskSchema.safeParse(body);
     if (!parsed.success) {
-      return NextResponse.json({ error: parsed.error.errors[0].message }, { status: 400 });
+      const msg = parsed.error.issues?.[0]?.message || parsed.error.message || "Validation failed";
+      return NextResponse.json({ error: msg }, { status: 400 });
     }
     const { title, description, priority, status, due_date, recurring_rule, category_path } = parsed.data;
 

@@ -74,6 +74,24 @@ TaskFlow is a full-stack task management application for organizing work with ne
 ## Database Tables
 - users, categories, tasks, activity_log, session
 
+## Testing
+- **All tests**: `npm test` (runs backend + frontend)
+- **Backend only**: `npm run test:backend` (84 tests - API integration + Zod validation)
+- **Frontend only**: `npm run test:frontend` (28 tests - component rendering + interactions)
+- **Test framework**: Jest 30 with ts-jest, @testing-library/react, @testing-library/user-event
+- Backend tests run against the live dev server (requires app running on port 5000)
+- Frontend tests use jsdom with mocked dependencies
+
+### Test Files
+- `__tests__/api/auth.test.ts` - Auth endpoints (register, login, guest, logout, onboarding)
+- `__tests__/api/tasks.test.ts` - Task CRUD, filtering, bulk actions, archive, import
+- `__tests__/api/categories.test.ts` - Category CRUD, archive, delete
+- `__tests__/api/dashboard.test.ts` - Dashboard stats + Search API
+- `__tests__/api/validations.test.ts` - Zod schema validation (all schemas)
+- `__tests__/components/login.test.tsx` - Login page rendering and interactions
+- `__tests__/components/settings.test.tsx` - Settings page, theme toggle, preferences
+- `__tests__/components/auth-context.test.tsx` - AuthProvider and useAuth hook
+
 ## Running
 - Development: `npm run dev` (Next.js on port 5000)
 - Production: `npm run build && npm start` (port 5000)
