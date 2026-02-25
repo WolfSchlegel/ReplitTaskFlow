@@ -1,4 +1,14 @@
 module.exports = {
+  collectCoverageFrom: [
+    "app/**/*.{ts,tsx}",
+    "components/**/*.{ts,tsx}",
+    "lib/**/*.ts",
+    "!**/*.d.ts",
+    "!**/node_modules/**",
+    "!**/.next/**",
+  ],
+  coverageReporters: ["text", "text-summary", "html"],
+  coverageDirectory: "coverage",
   projects: [
     {
       displayName: "backend",

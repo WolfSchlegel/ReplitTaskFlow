@@ -92,6 +92,32 @@ TaskFlow is a full-stack task management application for organizing work with ne
 - `__tests__/components/settings.test.tsx` - Settings page, theme toggle, preferences
 - `__tests__/components/auth-context.test.tsx` - AuthProvider and useAuth hook
 
-## Running
+## Running on Replit
 - Development: `npm run dev` (Next.js on port 5000)
 - Production: `npm run build && npm start` (port 5000)
+
+## Running Locally
+1. **Prerequisites**: Node.js (v18+) and a PostgreSQL database.
+2. **Set up environment**: Create a `.env` file in the project root:
+   ```
+   DATABASE_URL=postgresql://username:password@localhost:5432/taskflow
+   ```
+3. **Install dependencies**:
+   ```
+   npm install
+   ```
+4. **Development mode**:
+   ```
+   npm run dev
+   ```
+   Starts the Next.js dev server on port 5000. The database schema is created automatically on the first API request.
+5. **Production mode**:
+   ```
+   npm run build
+   npm start
+   ```
+   Builds the optimized bundle and serves it on port 5000.
+6. **Run tests** (requires the dev server to be running for backend tests):
+   ```
+   npm test
+   ```

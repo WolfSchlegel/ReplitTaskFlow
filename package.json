@@ -8,7 +8,8 @@
     "start": "next start -p 5000 -H 0.0.0.0",
     "test": "npm run test:backend && npm run test:frontend",
     "test:backend": "jest --testPathPatterns='__tests__/api/.*\\.test\\.ts$' --runInBand --forceExit",
-    "test:frontend": "jest --testPathPatterns='__tests__/components/.*\\.test\\.tsx$' --runInBand --forceExit"
+    "test:frontend": "jest --testPathPatterns='__tests__/components/.*\\.test\\.tsx$' --runInBand --forceExit",
+    "test:coverage": "jest --coverage --runInBand --forceExit"
   },
   "dependencies": {
     "@jest/globals": "^30.2.0",
