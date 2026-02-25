@@ -1,0 +1,34 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --primary: 99 102 241;
+    --primary-foreground: 255 255 255;
+  }
+
+  .dark {
+    --primary: 129 140 248;
+    --primary-foreground: 255 255 255;
+  }
+}
+
+@layer utilities {
+  .badge-high { @apply bg-red-100 text-red-600 dark:bg-red-900/30 dark:text-red-400; }
+  .badge-medium { @apply bg-amber-100 text-amber-600 dark:bg-amber-900/30 dark:text-amber-400; }
+  .badge-low { @apply bg-blue-100 text-blue-600 dark:bg-blue-900/30 dark:text-blue-400; }
+  .badge-todo { @apply bg-blue-100 text-blue-600 dark:bg-blue-900/30 dark:text-blue-400; }
+  .badge-inprogress { @apply bg-amber-100 text-amber-600 dark:bg-amber-900/30 dark:text-amber-400; }
+  .badge-onhold { @apply bg-pink-100 text-pink-600 dark:bg-pink-900/30 dark:text-pink-400; }
+  .badge-done { @apply bg-emerald-100 text-emerald-600 dark:bg-emerald-900/30 dark:text-emerald-400; }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.spinner {
+  @apply w-10 h-10 border-3 border-gray-200 dark:border-gray-700 rounded-full animate-spin;
+  border-top-color: rgb(var(--primary));
+}

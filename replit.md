@@ -1,51 +1,60 @@
 # TaskFlow - Task Management Application
 
 ## Overview
-TaskFlow is a full-stack task management application for organizing work with nested categories, priority tracking, and productivity analytics.
+TaskFlow is a full-stack task management application for organizing work with nested categories, priority tracking, and productivity analytics. Built with Next.js App Router and TypeScript.
 
 ## Tech Stack
-- **Frontend**: React + Vite (client/)
-- **Backend**: Node.js + Express v5 (server/)
+- **Framework**: Next.js 16 (App Router) with TypeScript
+- **Styling**: Tailwind CSS v4
 - **Database**: PostgreSQL (Neon-backed via Replit)
-- **Auth**: Session-based with bcrypt password hashing
+- **Auth**: iron-session (cookie-based sessions) with bcryptjs password hashing
+- **Validation**: Zod schemas
+- **Data Fetching**: TanStack React Query
+- **Charts**: Recharts
+- **Icons**: Lucide React
+- **Dates**: date-fns
+- **Theme**: next-themes (light/dark mode)
 
 ## Project Structure
 ```
 /
-├── server/
-│   ├── index.js          # Express server entry point (port 5000)
-│   ├── db.js             # PostgreSQL connection pool
-│   ├── schema.sql        # Database schema
-│   ├── middleware/
-│   │   └── auth.js       # Authentication middleware
-│   └── routes/
-│       ├── auth.js       # Auth endpoints (login/register/guest)
-│       ├── tasks.js      # Task CRUD + import demo
-│       ├── categories.js # Category CRUD + bulk actions
-│       ├── dashboard.js  # Dashboard stats & activity
-│       └── search.js     # Search endpoint
-├── client/
-│   ├── src/
-│   │   ├── App.jsx       # Main app with routing
-│   │   ├── App.css       # Global styles
-│   │   ├── api.js        # API client
-│   │   ├── context/
-│   │   │   └── AuthContext.jsx
-│   │   ├── components/
-│   │   │   └── Layout.jsx
-│   │   └── pages/
-│   │       ├── LoginPage.jsx
-│   │       ├── OnboardingPage.jsx
-│   │       ├── Dashboard.jsx
-│   │       ├── TasksPage.jsx
-│   │       ├── TaskDetailPage.jsx
-│   │       ├── CategoriesPage.jsx
-│   │       ├── SearchPage.jsx
-│   │       ├── ArchivePage.jsx
-│   │       └── SettingsPage.jsx
-│   └── vite.config.js
-├── package.json
-└── requirements/         # Original design screenshots
+├── app/
+│   ├── layout.tsx            # Root layout with providers
+│   ├── globals.css           # Tailwind CSS + custom utilities
+│   ├── page.tsx              # Root redirect (→ login/dashboard)
+│   ├── login/page.tsx        # Login/register page
+│   ├── onboarding/page.tsx   # Onboarding wizard
+│   ├── (protected)/
+│   │   ├── layout.tsx        # Protected layout with sidebar
+│   │   ├── dashboard/page.tsx
+│   │   ├── tasks/page.tsx
+│   │   ├── tasks/[id]/page.tsx
+│   │   ├── categories/page.tsx
+│   │   ├── search/page.tsx
+│   │   ├── settings/page.tsx
+│   │   └── archive/page.tsx
+│   └── api/
+│       ├── auth/             # Auth endpoints (login/register/guest/me/logout)
+│       ├── tasks/            # Task CRUD + bulk actions + archive + import
+│       ├── categories/       # Category CRUD + bulk actions
+│       ├── dashboard/        # Dashboard stats & activity
+│       ├── search/           # Search endpoint
+│       └── cron/             # Recurring task processor
+├── components/
+│   ├── providers.tsx         # QueryClient + ThemeProvider + AuthProvider
+│   └── auth-context.tsx      # Auth context with useAuth hook
+├── lib/
+│   ├── api.ts                # Client-side API wrapper functions
+│   ├── db.ts                 # PostgreSQL connection pool
+│   ├── session.ts            # iron-session configuration
+│   ├── validations.ts        # Zod schemas for all inputs
+│   ├── recurring.ts          # Recurring task processor
+│   └── init-db.ts            # Database schema initializer
+├── schema.sql                # Database schema
+├── next.config.ts            # Next.js configuration
+├── tsconfig.json             # TypeScript configuration
+├── postcss.config.mjs        # PostCSS/Tailwind config
+└── package.json
 ```
 
 ## Key Features
@@ -59,25 +68,12 @@ TaskFlow is a full-stack task management application for organizing work with ne
 - Search with filters
 - Archive/restore tasks
 - Settings page with theme toggle (light/dark) and default view preference
-- Comprehensive input validation (title, priority, status, date, recurring rule)
-- Accessibility: semantic HTML, ARIA labels, keyboard navigation, focus indicators
+- Comprehensive input validation with Zod schemas
+- Accessibility: semantic HTML, ARIA labels, keyboard navigation
 
 ## Database Tables
 - users, categories, tasks, activity_log, session
 
-## Testing
-- **Backend**: Jest + Supertest (54 tests) - `npm run test:backend`
-  - Auth: register, login, guest, me, logout, validation
-  - Tasks: CRUD, filtering, sorting, validation, duplication, archive/unarchive, bulk actions
-  - Categories: CRUD, mark-all-done, change-status
-  - Dashboard: stats, activity, upcoming tasks
-  - Search: query, filters, edge cases
-- **Frontend**: Vitest + React Testing Library (19 tests) - `npm run test:frontend`
-  - App: rendering, theme initialization
-  - Layout: navigation, semantics, ARIA landmarks
-  - SettingsPage: theme toggle, default view, profile display
-- **All tests**: `npm test`
-
 ## Running
-- Frontend builds to client/dist/, served by Express on port 5000
-- Workflow: `cd client && npx vite build && cd .. && node server/index.js`
+- Development: `npm run dev` (Next.js on port 5000)
+- Production: `npm run build && npm start` (port 5000)
